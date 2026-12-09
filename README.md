@@ -12,25 +12,19 @@ My shareable config for [commitlint](https://github.com/conventional-changelog/c
 ### Installation
 
 ```shell
-npm i commitlint-config-armour
+npm i -D @commitlint/cli commitlint-config-armour
 ```
 
 or
 
 ```shell
-yarn add commitlint-config-armour
-```
-
-or
-
-```shell
-npx commitlint-config-armour
+yarn add -D @commitlint/cli commitlint-config-armour
 ```
 
 ### Define the config for your project
 
 ```shell
-echo "module.exports = {extends: ['armour']};" > .commitlintrc.js
+echo "module.exports = { extends: ['armour'] };" > .commitlintrc.js
 ```
 
 or
@@ -39,16 +33,17 @@ or
 echo "extends: ['armour']" > .commitlintrc.yml
 ```
 
-### Define the [husky](https://github.com/typicode/husky) hook in `package.json` file
+### Define the [husky](https://github.com/typicode/husky) hook
 
-```json
-...
-"husky": {
-  "hooks": {
-    "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-  }
-},
-...
+```shell
+npx husky init
+echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
+```
+
+### Run tests
+
+```shell
+yarn test # OR npm test
 ```
 
 ## Contributing

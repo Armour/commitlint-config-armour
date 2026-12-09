@@ -1,30 +1,35 @@
 {
   "name": "commitlint-config-armour",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "shareable config for commitlint",
   "author": "Chong Guo <armourcy@gmail.com>",
   "license": "MIT",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "publishConfig": {
     "access": "public"
   },
-  "dependencies": {
-    "@commitlint/cli": "7.6.1"
+  "scripts": {
+    "test": "node scripts/test.js",
+    "prepare": "husky"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": ">=17.0.0"
   },
   "devDependencies": {
-    "eslint": "^5.16.0",
-    "eslint-config-airbnb": "^17.1.0",
-    "eslint-plugin-import": "^2.17.3",
-    "eslint-plugin-jsx-a11y": "^6.2.1",
-    "eslint-plugin-react": "^7.13.0",
-    "husky": "2.3.0"
+    "@commitlint/cli": "^21.3.0",
+    "husky": "^9.1.7"
   },
   "homepage": "https://github.com/Armour/commitlint-config-armour#readme",
-  "bugs": "https://github.com/Armour/commitlint-config-armour/issues",
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
+  "bugs": {
+    "url": "https://github.com/Armour/commitlint-config-armour/issues"
   },
   "keywords": [
     "commitlint",
